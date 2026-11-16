@@ -15,18 +15,20 @@ using BuisnessLogic;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Button;
 using WinFormsApp1;
+using BuisnessLogic.Game;
 
 namespace WinFormsApp
 {
     public partial class MainForm : Form
     {
         private readonly ILogic _logic;
-        private GameSession _gameSession;
+        private IGameSession _gameSession;
         private readonly ImageRender _imageRender;
         private readonly Random _random = new Random();
-        public MainForm(ILogic logic)
+        public MainForm(ILogic logic, IGameSession gameSession)
         {
             _logic = logic;
+            _gameSession = gameSession;
             var selector = new ImageSelector();
             _imageRender = new ImageRender(selector);
             InitializeComponent();
@@ -259,7 +261,6 @@ namespace WinFormsApp
             ButtonCreate.Visible = true;
             ButtonDelete.Visible = true;
             ButtonUpdate.Visible = true;
-            _gameSession = new GameSession(_logic);
             _gameSession.TaskChanged += UpdateUITask;
             UpdateUITask();
         }

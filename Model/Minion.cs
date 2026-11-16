@@ -27,7 +27,7 @@ namespace Model
         }
         public override string ToString()
         {
-            return $"{ID} - {Name}, рост: {Height}, количество глаз: {(HasTwoEyes ? 2 : 1)}";
+            return $"{ID} - {Name} рост: {Height} количество глаз: {(HasTwoEyes ? 2 : 1)}";
         }
     }
 }

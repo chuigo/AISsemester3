@@ -7,6 +7,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using BuisnessLogic;
+using BuisnessLogic.Game;
 using Model;
 using Ninject;
 
@@ -19,7 +20,7 @@ namespace ConsoleApp1
         {
             IKernel ninjectKernel = new StandardKernel(new DapperConfigModule());
             ILogic logic = ninjectKernel.Get<Logic>();
-            GameSession gameSession = new GameSession(logic);
+            IGameSession gameSession = ninjectKernel.Get<GameSession>();
             ShowPrehistory();
             MenuView menuView = new MenuView(logic, gameSession);
             menuView.RenderScreen();

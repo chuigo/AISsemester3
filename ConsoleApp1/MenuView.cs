@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Text;
 using BuisnessLogic;
+using BuisnessLogic.Game;
 using Model;
 using static ConsoleApp1.Program;
 
@@ -14,10 +15,10 @@ namespace ConsoleApp1
     public class MenuView
     {
         private readonly ILogic _logic;
-        private readonly GameSession _gameSession;
+        private readonly IGameSession _gameSession;
         private readonly SearchView _searchView;
 
-        public MenuView(ILogic logic, GameSession gameSession)
+        public MenuView(ILogic logic, IGameSession gameSession)
         {
             _logic = logic;
             _gameSession = gameSession;
