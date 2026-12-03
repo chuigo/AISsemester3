@@ -7,59 +7,56 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Model;
-using BuisnessLogic;
-using WinFormsApp1;
-
+using Shared;
 
 namespace WinFormsApp
 {
-    public partial class CreateMinion : Form
+    public partial class CreateMinion : Form, IAddView
     {
-        private readonly ILogic _logic;
+        public event Action<MinionEventArgs> SaveClicked;
+        public event Action<MinionEventArgs> InputChanged;
         private readonly ImageRender _imageRender;
-        public CreateMinion(ILogic logic, ImageRender imageRender)
+        public CreateMinion(ImageRender imageRender)
         {
+            _imageRender = imageRender;
             InitializeComponent();
-            _logic = logic;
-            _imageRender = imageRender;
-            numericUpDownHeight.ValueChanged += (s, e) => UpdateImage();
-            radionButtonTwoEyes.CheckedChanged += (s, e) => UpdateImage();
-            radioButtonOneEyes.CheckedChanged += (s, e) => UpdateImage();
             radioButtonOneEyes.Checked = true;
-            numericUpDownHeight.Maximum = HeightCategories.MaxHeight;
-            numericUpDownHeight.Minimum = HeightCategories.MinHeight;
-            this.Shown += (s, e) => UpdateImage();
-            _imageRender = imageRender;
+            CreateButton.Click += (s,e) => SaveClicked?.Invoke(new MinionEventArgs(textBoxName.Text.Trim(), (int)numericUpDownHeight.Value, !radioButtonOneEyes.Checked));
+            textBoxName.TextChanged += (s, e) => InputChanged?.Invoke(new MinionEventArgs((int)numericUpDownHeight.Value, !radioButtonOneEyes.Checked));
+            numericUpDownHeight.ValueChanged += (s, e) => InputChanged?.Invoke(new MinionEventArgs((int)numericUpDownHeight.Value, !radioButtonOneEyes.Checked));
+            radionButtonTwoEyes.CheckedChanged += (s, e) => InputChanged?.Invoke(new MinionEventArgs((int)numericUpDownHeight.Value, !radioButtonOneEyes.Checked));
+            radioButtonOneEyes.CheckedChanged += (s, e) => InputChanged?.Invoke(new MinionEventArgs((int)numericUpDownHeight.Value, !radioButtonOneEyes.Checked));
+            this.Shown += (s, e) => InputChanged?.Invoke(new MinionEventArgs((int)numericUpDownHeight.Value, !radioButtonOneEyes.Checked));
         }
 
-        /// <summary>
-        /// Обновляет изображение на форме
-        /// </summary>
-        private void UpdateImage()
+        public void RunView()
         {
-            var size = pictureBoxBody.Size;
-            var image = _imageRender.Render(size, (int)numericUpDownHeight.Value, !radioButtonOneEyes.Checked);
+            ShowDialog();
+        }
+        public void CloseView(string message)
+        {
+            MessageBox.Show(message);
+            this.Close();
+        }
+        public void ShowError(string message)
+        {
+            MessageBox.Show(message);
+        }
+        public void ShowPreview(BodyType bodyType, bool twoEyes)
+        {
             var old = pictureBoxBody.Image;
-            pictureBoxBody.Image = image;
+            pictureBoxBody.Image = _imageRender.Render(pictureBoxBody.Size, bodyType, twoEyes);
             old?.Dispose();
         }
 
-        /// <summary>
-        /// Создает миньона
-        /// </summary>
-        /// <param name="sender">источник события: кнопка создать</param>
-        /// <param name="e">аргументы события</param>
-        private void CreateButton_Click(object sender, EventArgs e)
+        public MinionDTO GetMinionData()
         {
-            try
+            return new MinionDTO
             {
-                bool twoeyes = !radioButtonOneEyes.Checked;
-                _logic.AddMinion(textBoxName.Text.Trim(),(int)numericUpDownHeight.Value, twoeyes);
-                MessageBox.Show("Миньон добавлен!");
-                this.Close();
-            }
-            catch (Exception ex) { MessageBox.Show($"Ошибка при добавлении миньона: {ex.Message}"); }
+                Name = textBoxName.Text,
+                Height = (int)numericUpDownHeight.Value,
+                HasTwoEyes = !radioButtonOneEyes.Checked
+            };
         }
     }
 }

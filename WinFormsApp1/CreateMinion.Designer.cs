@@ -167,7 +167,6 @@
             CreateButton.TabIndex = 11;
             CreateButton.Text = "Создать";
             CreateButton.UseVisualStyleBackColor = true;
-            CreateButton.Click += CreateButton_Click;
             // 
             // CreateMinion
             // 

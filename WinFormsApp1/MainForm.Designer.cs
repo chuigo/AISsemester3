@@ -40,11 +40,9 @@
             radioButtonMedium = new RadioButton();
             radioButtonHigh = new RadioButton();
             labelName = new Label();
-            labelOption = new Label();
             listViewMinions = new ListView();
             labelSearch = new Label();
             textBoxName = new TextBox();
-            buttonResetSearch = new Button();
             pictureBox1 = new PictureBox();
             buttonStart = new Button();
             buttonSend = new Button();
@@ -64,7 +62,6 @@
             ButtonCreate.TabIndex = 0;
             ButtonCreate.Text = "добавить";
             ButtonCreate.UseVisualStyleBackColor = true;
-            ButtonCreate.Click += ButtonCreate_Click;
             // 
             // ButtonDelete
             // 
@@ -77,7 +74,6 @@
             ButtonDelete.TabIndex = 1;
             ButtonDelete.Text = "удалить";
             ButtonDelete.UseVisualStyleBackColor = true;
-            ButtonDelete.Click += ButtonDelete_Click;
             // 
             // ButtonUpdate
             // 
@@ -91,7 +87,6 @@
             ButtonUpdate.TabIndex = 2;
             ButtonUpdate.Text = "изменить";
             ButtonUpdate.UseVisualStyleBackColor = false;
-            ButtonUpdate.Click += ButtonUpdate_Click;
             // 
             // GruText
             // 
@@ -204,17 +199,6 @@
             labelName.TabIndex = 19;
             labelName.TextAlign = ContentAlignment.MiddleCenter;
             // 
-            // labelOption
-            // 
-            labelOption.AutoSize = true;
-            labelOption.Font = new Font("Microsoft Sans Serif", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            labelOption.Location = new Point(273, 187);
-            labelOption.Margin = new Padding(4, 0, 4, 0);
-            labelOption.Name = "labelOption";
-            labelOption.Size = new Size(147, 18);
-            labelOption.TabIndex = 20;
-            labelOption.Text = "выбранный миньон:";
-            // 
             // listViewMinions
             // 
             listViewMinions.Font = new Font("Microsoft Sans Serif", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
@@ -224,7 +208,6 @@
             listViewMinions.Size = new Size(650, 371);
             listViewMinions.TabIndex = 21;
             listViewMinions.UseCompatibleStateImageBehavior = false;
-            listViewMinions.SelectedIndexChanged += ListViewMinions_SelectedIndexChanged;
             // 
             // labelSearch
             // 
@@ -244,23 +227,10 @@
             textBoxName.Name = "textBoxName";
             textBoxName.Size = new Size(233, 23);
             textBoxName.TabIndex = 25;
-            textBoxName.TextChanged += TextBox1_TextChanged;
-            // 
-            // buttonResetSearch
-            // 
-            buttonResetSearch.Font = new Font("Microsoft Sans Serif", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            buttonResetSearch.Location = new Point(707, 824);
-            buttonResetSearch.Margin = new Padding(4, 3, 4, 3);
-            buttonResetSearch.Name = "buttonResetSearch";
-            buttonResetSearch.Size = new Size(180, 27);
-            buttonResetSearch.TabIndex = 26;
-            buttonResetSearch.Text = "очистить поиск";
-            buttonResetSearch.UseVisualStyleBackColor = true;
-            buttonResetSearch.Click += ButtonResetSearch_Click;
             // 
             // pictureBox1
             // 
-            pictureBox1.BackgroundImage = WinFormsApp1.Properties.Resources.gru;
+            pictureBox1.BackgroundImage = Properties.Resources.gru;
             pictureBox1.BackgroundImageLayout = ImageLayout.Stretch;
             pictureBox1.Location = new Point(18, 21);
             pictureBox1.Margin = new Padding(4, 3, 4, 3);
@@ -277,7 +247,6 @@
             buttonStart.TabIndex = 28;
             buttonStart.Text = "НАЧАТЬ";
             buttonStart.UseVisualStyleBackColor = true;
-            buttonStart.Click += ButtonStart_Click;
             // 
             // buttonSend
             // 
@@ -288,7 +257,6 @@
             buttonSend.TabIndex = 29;
             buttonSend.Text = "отправить";
             buttonSend.UseVisualStyleBackColor = true;
-            buttonSend.Click += ButtonSend_Click;
             // 
             // MainForm
             // 
@@ -299,11 +267,9 @@
             Controls.Add(buttonSend);
             Controls.Add(buttonStart);
             Controls.Add(pictureBox1);
-            Controls.Add(buttonResetSearch);
             Controls.Add(textBoxName);
             Controls.Add(labelSearch);
             Controls.Add(listViewMinions);
-            Controls.Add(labelOption);
             Controls.Add(labelName);
             Controls.Add(panel1);
             Controls.Add(labelGroup);
@@ -337,12 +303,10 @@
         private System.Windows.Forms.RadioButton radioButtonMedium;
         private System.Windows.Forms.RadioButton radioButtonHigh;
         private System.Windows.Forms.Label labelName;
-        private System.Windows.Forms.Label labelOption;
         private System.Windows.Forms.ListView listViewMinions;
         private System.Windows.Forms.RadioButton radioButtonReset;
         private System.Windows.Forms.Label labelSearch;
         private System.Windows.Forms.TextBox textBoxName;
-        private System.Windows.Forms.Button buttonResetSearch;
         private System.Windows.Forms.PictureBox pictureBox1;
         private Button buttonStart;
         private Button buttonSend;

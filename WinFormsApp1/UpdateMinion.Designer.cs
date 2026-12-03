@@ -55,7 +55,6 @@
             UpdateButton.TabIndex = 20;
             UpdateButton.Text = "Изменить";
             UpdateButton.UseVisualStyleBackColor = true;
-            UpdateButton.Click += UpdateButton_Click;
             // 
             // textBoxName
             // 
@@ -66,24 +65,24 @@
             textBoxName.Size = new Size(249, 31);
             textBoxName.TabIndex = 19;
             // 
-            // labelSearch
+            // labelCountEyes
             // 
             labelCountEyes.AutoSize = true;
             labelCountEyes.Font = new Font("Microsoft Sans Serif", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 204);
             labelCountEyes.Location = new Point(44, 322);
             labelCountEyes.Margin = new Padding(4, 0, 4, 0);
-            labelCountEyes.Name = "labelSearch";
+            labelCountEyes.Name = "labelCountEyes";
             labelCountEyes.Size = new Size(184, 25);
             labelCountEyes.TabIndex = 17;
             labelCountEyes.Text = "Количество глаз:";
             // 
-            // labelGroup
+            // labelName
             // 
             labelName.AutoSize = true;
             labelName.Font = new Font("Microsoft Sans Serif", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 204);
             labelName.Location = new Point(44, 222);
             labelName.Margin = new Padding(4, 0, 4, 0);
-            labelName.Name = "labelGroup";
+            labelName.Name = "labelName";
             labelName.Size = new Size(59, 25);
             labelName.TabIndex = 16;
             labelName.Text = "Имя:";
@@ -104,7 +103,7 @@
             numericUpDownHeight.Font = new Font("Microsoft Sans Serif", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
             numericUpDownHeight.Location = new Point(158, 269);
             numericUpDownHeight.Margin = new Padding(4, 3, 4, 3);
-            numericUpDownHeight.Maximum = new decimal(new int[] { 200, 0, 0, 0 });
+            numericUpDownHeight.Maximum = new decimal(new int[] { 140, 0, 0, 0 });
             numericUpDownHeight.Minimum = new decimal(new int[] { 90, 0, 0, 0 });
             numericUpDownHeight.Name = "numericUpDownHeight";
             numericUpDownHeight.Size = new Size(250, 29);

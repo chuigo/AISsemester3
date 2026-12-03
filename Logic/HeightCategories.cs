@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-
+using Shared;
 namespace BuisnessLogic
 {
     /// <summary>
@@ -19,5 +19,16 @@ namespace BuisnessLogic
         new("Средний",  MiddleHeight, HighHeight),
         new("Высокий",  HighHeight,  MaxHeight+1)
     };
+        public static BodyType ToBodyType(int groupingIndex)
+        {
+            switch(groupingIndex)
+            {
+
+                case 1: return BodyType.Short;
+                case 2: return BodyType.Medium;
+                case 3: return BodyType.High;
+                default: throw new ArgumentOutOfRangeException(nameof(groupingIndex));
+            };
+        }
     }
 }

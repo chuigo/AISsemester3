@@ -7,31 +7,46 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using BuisnessLogic;
-using Model;
-using WinFormsApp1;
+using Shared;
 
 namespace WinFormsApp
 {
-    public partial class UpdateMinion : Form
+    public partial class UpdateMinion : Form, IUpdateView
     {
-        private readonly ILogic _logic;
-        private readonly Minion _minion;
         private readonly ImageRender _imageRender;
-        public UpdateMinion(ILogic logic, int id, ImageRender imageRender)
+        public event Action<MinionEventArgs> SaveClicked;
+        public event Action<MinionEventArgs> InputChanged;
+        public UpdateMinion(ImageRender imageRender)
         {
             InitializeComponent();
-            _logic = logic;
             _imageRender = imageRender;
-            _minion = _logic.GetMinionByID(id);
-            numericUpDownHeight.ValueChanged += (s, e) => UpdateImage();
-            radioButtonTwoEyes.CheckedChanged += (s, e) => UpdateImage();
-            radioButtonOneEye.CheckedChanged += (s, e) => UpdateImage();
-            textBoxName.Text = _minion.Name;
-            numericUpDownHeight.Value = _minion.Height;
-            numericUpDownHeight.Maximum = HeightCategories.MaxHeight;
-            numericUpDownHeight.Minimum = HeightCategories.MinHeight;
-            if (_minion.HasTwoEyes)
+            UpdateButton.Click += (s, e) => SaveClicked?.Invoke(new MinionEventArgs(textBoxName.Text.Trim(), (int)numericUpDownHeight.Value, !radioButtonOneEye.Checked));
+            textBoxName.TextChanged += (s, e) => InputChanged?.Invoke(new MinionEventArgs((int)numericUpDownHeight.Value, !radioButtonOneEye.Checked));
+            numericUpDownHeight.ValueChanged += (s, e) => InputChanged?.Invoke(new MinionEventArgs((int)numericUpDownHeight.Value, !radioButtonOneEye.Checked));
+            radioButtonTwoEyes.CheckedChanged += (s, e) => InputChanged?.Invoke(new MinionEventArgs((int)numericUpDownHeight.Value, !radioButtonOneEye.Checked));
+            radioButtonOneEye.CheckedChanged += (s, e) => InputChanged?.Invoke(new MinionEventArgs((int)numericUpDownHeight.Value, !radioButtonOneEye.Checked));
+            this.Shown += (s, e) => InputChanged?.Invoke(new MinionEventArgs((int)numericUpDownHeight.Value, !radioButtonOneEye.Checked));
+
+
+        }
+
+        public void RunView()
+        {
+            ShowDialog();
+
+        }
+
+        public void CloseView(string message)
+        {
+            MessageBox.Show(message);
+            this.Close();
+        }
+
+        public void SetMinion(MinionDTO minion)
+        {
+            textBoxName.Text = minion.Name;
+            numericUpDownHeight.Value = minion.Height;
+            if (minion.HasTwoEyes)
             {
                 radioButtonTwoEyes.Checked = true;
             }
@@ -39,39 +54,17 @@ namespace WinFormsApp
             {
                 radioButtonOneEye.Checked = true;
             }
-                this.Shown += (s, e) => UpdateImage();
-
         }
-        /// <summary>
-        /// Обновляет изображение на форме
-        /// </summary>
-        private void UpdateImage()
+        public void ShowError(string message)
         {
-            var size = pictureBoxBody.Size;
-            var image = _imageRender.Render(size, (int)numericUpDownHeight.Value, !radioButtonOneEye.Checked);
+            MessageBox.Show(message);
+        }
+        public void ShowPreview(BodyType bodyType, bool twoEyes)
+        {
             var old = pictureBoxBody.Image;
-            pictureBoxBody.Image = image;
+            pictureBoxBody.Image = _imageRender.Render(pictureBoxBody.Size, bodyType, twoEyes);
             old?.Dispose();
         }
-        /// <summary>
-        /// Изменяет параметры миньона
-        /// </summary>
-        /// <param name="sender">источник события: кнопка изменить</param>
-        /// <param name="e">аргументы события</param>
-        private void UpdateButton_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                bool twoeyes = !radioButtonOneEye.Checked;
-                _logic.UpdateMinion(_minion.ID, textBoxName.Text.Trim(), (int)numericUpDownHeight.Value, twoeyes);
-                MessageBox.Show("Миньон изменен!");
-                this.Close();
-            }
-            catch (Exception ex) { MessageBox.Show($"Ошибка при изменении миньона: {ex.Message}"); }
-        }
-
     }
-
-
 }
 

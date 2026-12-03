@@ -1,16 +1,17 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using BuisnessLogic;
-using WinFormsApp1.Properties;
+using Shared;
+using WinFormsApp.Properties;
 
-namespace WinFormsApp1
+namespace WinFormsApp
 {
     /// <summary>
     /// Отвечает за отрисовку изображения миньона
     /// </summary>
     public class ImageRender
     {
+
         private readonly ImageSelector _selector;
         public ImageRender(ImageSelector selector)
         {
@@ -24,7 +25,7 @@ namespace WinFormsApp1
         /// <param name="twoeyes">признак наличия 2ух глаз</param>
         /// <param name="isimposter">является ли миньон предателем</param>
         /// <returns></returns>
-        public Image Render(Size size, int height, bool twoeyes, bool isimposter = false)
+        public Image Render(Size size, BodyType height, bool twoeyes, bool isimposter = false)
         {
             var bmp = new Bitmap(size.Width, size.Height);
             using var g = Graphics.FromImage(bmp);

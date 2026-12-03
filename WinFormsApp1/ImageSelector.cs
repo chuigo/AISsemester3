@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using BuisnessLogic;
-using WinFormsApp1.Properties;
-
-namespace WinFormsApp1
+using WinFormsApp.Properties;
+using Shared;
+namespace WinFormsApp
 {
+
     /// <summary>
     /// Определяет, какие картинки соответствуют параметрам миньона
     /// </summary>
@@ -14,14 +14,14 @@ namespace WinFormsApp1
         /// <summary>
         /// Возвращает изображение тела в зависимости от роста
         /// </summary>
-        public Image BodyImage(int height)
+        public Image BodyImage(BodyType bodyType)
         {
-            var category = HeightCategories.categories.FirstOrDefault(c => c.IsMatch(height));
-            switch (category.Name)
+            
+            switch (bodyType)
             {
-                case "Низкий": return Resources.Short;
-                case "Средний": return Resources.Medium;
-                case "Высокий": return Resources.High;
+                case BodyType.Short: return Resources.Short;
+                case BodyType.Medium: return Resources.Medium;
+                case BodyType.High: return Resources.High;
                 default: return Resources.Short;
             }
         }

@@ -10,30 +10,44 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Microsoft.VisualBasic;
-using Model;
-using BuisnessLogic;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Button;
-using WinFormsApp1;
-using BuisnessLogic.Game;
+using Shared;
 
 namespace WinFormsApp
 {
-    public partial class MainForm : Form
-    {
-        private readonly ILogic _logic;
-        private IGameSession _gameSession;
-        private readonly ImageRender _imageRender;
-        private readonly Random _random = new Random();
-        public MainForm(ILogic logic, IGameSession gameSession)
+    public partial class MainForm : Form , IView
+    {    
+        public event Action AddMinionRequested;
+        public event Action<GroupingEventArgs> GroupingSelected;
+        public event Action StartGameClicked;
+        public event Action GetMinions;
+        public event Action DeleteMinionClicked;
+        public event Action UpdateMinionClicked;
+        public event Action<MinionEventArgs> MinionSendClicked;
+        public event Action<string> SearchTextChanged;
+        private readonly ImageRender imageRender;
+        public MainForm(ImageRender imageRender)
         {
-            _logic = logic;
-            _gameSession = gameSession;
-            var selector = new ImageSelector();
-            _imageRender = new ImageRender(selector);
             InitializeComponent();
             InitializeListViewMinions();
-            RefreshMinionsList(_logic.GetALlMinions());
+            this.imageRender = imageRender;
+            buttonStart.Click += ButtonStartClicked;
+            ButtonCreate.Click += (s, e) => AddMinionRequested();
+            ButtonUpdate.Click += (s, e) => UpdateMinionClicked();
+            ButtonDelete.Click += (s, e) => DeleteMinionClicked();
+            textBoxName.TextChanged += (s,e) => SearchTextChanged?.Invoke(textBoxName.Text);
+            buttonSend.Click += (s, e) =>
+            {
+                if (listViewMinions.SelectedItems.Count == 0)
+                {
+                    MessageBox.Show("Сначала выберите миньона в списке.", "Отправка");
+                    return;
+                }
+
+                int id = (int)listViewMinions.SelectedItems[0].Tag;
+                MinionSendClicked?.Invoke(new MinionEventArgs(id));
+            };
             radioButtonHigh.CheckedChanged += CheckedChangedGrouping;
             radioButtonMedium.CheckedChanged += CheckedChangedGrouping;
             radioButtonShort.CheckedChanged += CheckedChangedGrouping;
@@ -45,129 +59,44 @@ namespace WinFormsApp
             ButtonUpdate.Visible = false;
             ButtonDelete.Visible = false;
             buttonSend.Visible = false;
-            this.FormClosed += MainForm_FormClosed;
         }
         /// <summary>
-        /// Обновляет ui в зависимости от текущего состояния игры 
+        /// Перерисовывает отображение при нажатии на кнопку старта
         /// </summary>
-        private void UpdateUITask()
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void ButtonStartClicked(object sender, EventArgs e)
         {
-            GruText.Text = _gameSession.GruText;
-            if (_gameSession.CurrentTask == GameTasks.Send)
-            {
-                buttonSend.Visible = true;
-            }
+            StartGameClicked?.Invoke();
+            buttonStart.Visible = false;
+            ButtonCreate.Visible = true;
+            ButtonUpdate.Visible = true;
+            ButtonDelete.Visible = true;
         }
 
         /// <summary>
-        /// Изменяет вывведенный список в зависимости от выбранной кнопки
+        /// Испускает событие изменения группировки в зависимости от выбранной кнопки
         /// </summary>
-        /// <param name="sender">источник события: radiobutton</param>
-        /// <param name="e">аргументы события</param>
+        /// <param name="sender">выбранная кнопка</param>
+        /// <param name="e">eventargs</param>
         private void CheckedChangedGrouping(object sender, EventArgs e)
         {
-            if (sender == radioButtonShort)
+            if (sender == radioButtonShort && radioButtonShort.Checked)
             {
-                RefreshMinionsList(_logic.GroupByHeight().TryGetValue("Низкий", out var list) ? list.ToList() : new List<Minion>());
+                GroupingSelected?.Invoke(new GroupingEventArgs(1));
             }
-            else if (sender == radioButtonMedium)
+            else if (sender == radioButtonMedium && radioButtonMedium.Checked)
             {
-                RefreshMinionsList(_logic.GroupByHeight().TryGetValue("Средний", out var list) ? list.ToList() : new List<Minion>());
+                GroupingSelected?.Invoke(new GroupingEventArgs(2));
             }
-            else if (sender == radioButtonHigh)
+            else if (sender == radioButtonHigh && radioButtonHigh.Checked)
             {
-                RefreshMinionsList(_logic.GroupByHeight().TryGetValue("Высокий", out var list) ? list.ToList() : new List<Minion>());
+                GroupingSelected?.Invoke(new GroupingEventArgs(3));
             }
-            else
+            else if (sender == radioButtonReset && radioButtonReset.Checked)
             {
-                RefreshMinionsList(_logic.GetALlMinions());
+                GroupingSelected?.Invoke(new GroupingEventArgs(0));
             }
-        }
-
-        /// <summary>
-        /// Открывает форму с созданием миньона
-        /// </summary>
-        /// <param name="sender">источник события: кнопка создать</param>
-        /// <param name="e">аргументы события</param>
-        private void ButtonCreate_Click(object sender, EventArgs e)
-        {
-            if (_gameSession.ImposterExist())
-            {
-                MessageBox.Show("Сначала удалите предателя");
-                return;
-            }
-            var createMinion = new CreateMinion(_logic, _imageRender);
-            createMinion.ShowDialog();
-            RefreshMinionsList(_logic.GetALlMinions());
-            textBoxName.Text = "";
-            radioButtonReset.Checked = true;
-            _gameSession.CompleteCreate();
-        }
-
-        /// <summary>
-        /// Открывает форму с обновлением данных миньона
-        /// </summary>
-        /// <param name="sender">источник события: кнопка изменить</param>
-        /// <param name="e">аргументы события</param>
-        private void ButtonUpdate_Click(object sender, EventArgs e)
-        {
-            if (_gameSession.ImposterExist())
-            {
-                MessageBox.Show("Сначала удалите предателя");
-                return;
-            }
-            if (listViewMinions.SelectedItems.Count == 0)
-            {
-                MessageBox.Show("Выберите миньона из списка");
-                return;
-            }
-            int id = (int)listViewMinions.SelectedItems[0].Tag;
-            var updateMinion = new UpdateMinion(_logic, id, _imageRender);
-            updateMinion.ShowDialog();
-            RefreshMinionsList(_logic.GetALlMinions());
-            textBoxName.Text = "";
-            radioButtonReset.Checked = true;
-            _gameSession.CompleteUpdate(id);
-        }
-
-        /// <summary>
-        /// Удаляет выбранного миньона
-        /// </summary>
-        /// <param name="sender">источник события: кнопка удалить</param>
-        /// <param name="e">агрументы события</param>
-        private void ButtonDelete_Click(object sender, EventArgs e)
-        {
-            if (listViewMinions.SelectedItems.Count == 0)
-            {
-                MessageBox.Show("Выберите миньона из списка");
-                return;
-            }
-            int id = (int)listViewMinions.SelectedItems[0].Tag;
-            if (!_gameSession.CanDelete(id))
-            {
-                MessageBox.Show("Выбранного миньона пока нельзя удалить");
-                return;
-            }
-            _logic.RemoveMinion(id);
-            MessageBox.Show("Миньон удален!");
-            if (_logic.GetALlMinions().Count == 0)
-            {
-                ClearPictureBox();
-            }
-            RefreshMinionsList(_logic.GetALlMinions());
-            radioButtonReset.Checked = true;
-            _gameSession.CompleteImposter(id);
-        }
-
-        /// <summary>
-        /// Удаляет изображение на форме
-        /// </summary>
-        private void ClearPictureBox()
-        {
-            var picture = pictureBoxBody.Image;
-            pictureBoxBody.Image = null;
-            picture?.Dispose();
-            labelName.Text = "";
         }
 
         /// <summary>
@@ -186,11 +115,7 @@ namespace WinFormsApp
             listViewMinions.Columns.Add("Количество глаз", 150);
         }
 
-        /// <summary>
-        /// Обновляет список на форме
-        /// </summary>
-        /// <param name="minions">список миньнов</param>
-        private void RefreshMinionsList(List<Minion> minions)
+        public void ShowMinions(List<MinionDTO> minions, bool canSend = false)
         {
             listViewMinions.Items.Clear();
             foreach (var minion in minions)
@@ -205,108 +130,48 @@ namespace WinFormsApp
                 item.SubItems.Add(eyes.ToString());
                 listViewMinions.Items.Add(item);
             }
-            ClearPictureBox();
+            buttonSend.Visible = canSend;
+        }
+        public void ShowError(string message)
+        {
+            MessageBox.Show(message);
+        }
+        public void RefreshView(string gruText, List<MinionDTO> minions)
+        {
+            GruText.Text = gruText;
+            ShowMinions(minions);
         }
 
-        /// <summary>
-        /// Изменяет изображение в зависимости от выбранного элемента списка
-        /// </summary>
-        /// <param name="sender">источник события listview</param>
-        /// <param name="e">аргументы события</param>
-        private void ListViewMinions_SelectedIndexChanged(object sender, EventArgs e)
+        public void RenderSearchResults(List<MinionDTO> minions, string result)
+        {
+            ShowMinions(minions);
+        }
+        public void RequestMinionToSend()
+        {
+            buttonSend.Visible = true;
+            int id = (int)listViewMinions.SelectedItems[0].Tag;
+            MinionSendClicked?.Invoke(new MinionEventArgs(id));
+            buttonSend.Visible = false;
+        }
+        public int? RequestMinionId()
         {
             if (listViewMinions.SelectedItems.Count == 0)
             {
-                ClearPictureBox();
-                return;
+                return null;
             }
-            var minion = _logic.GetMinionByID((int)listViewMinions.SelectedItems[0].Tag);
-            var size = pictureBoxBody.Size;
-            var image = _imageRender.Render(size, minion.Height, minion.HasTwoEyes, _gameSession.ImposterID == minion.ID);
-            var old = pictureBoxBody.Image;
-            pictureBoxBody.Image = image;
-            old?.Dispose();
-            labelName.Text = minion.Name;
+            return (int)listViewMinions.SelectedItems[0].Tag;
         }
 
-        /// <summary>
-        /// Очищает поле поиска по имени
-        /// </summary>
-        /// <param name="sender">источник события кнопка сброса</param>
-        /// <param name="e">аргументы события</param>
-        private void ButtonResetSearch_Click(object sender, EventArgs e)
+        public IAddView ShowAddView()
         {
-            textBoxName.Text = "";
-            RefreshMinionsList(_logic.GetALlMinions());
+            IAddView view = new CreateMinion(imageRender);
+            return view;
         }
 
-        /// <summary>
-        /// Обновляет список при изменении значения в поиске
-        /// </summary>
-        /// <param name="sender">источник события textbox</param>
-        /// <param name="e">аргументы события</param>
-        private void TextBox1_TextChanged(object sender, EventArgs e)
+        public IUpdateView ShowUpdateView()
         {
-            RefreshMinionsList(_logic.SearchByName(textBoxName.Text));
-        }
-
-        /// <summary>
-        /// Создает задание и начинает игру
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        private void ButtonStart_Click(object sender, EventArgs e)
-        {
-            buttonStart.Visible = false;
-            ButtonCreate.Visible = true;
-            ButtonDelete.Visible = true;
-            ButtonUpdate.Visible = true;
-            _gameSession.TaskChanged += UpdateUITask;
-            UpdateUITask();
-        }
-
-
-        /// <summary>
-        /// Отправляет миньона на задание и удаляет его из списка
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        private void ButtonSend_Click(object sender, EventArgs e)
-        {
-            if (listViewMinions.SelectedItems.Count == 0)
-            {
-                MessageBox.Show("Выберите миньона из списка");
-                return;
-            }
-
-            string selectedCategory = null;
-            if (radioButtonHigh.Checked) selectedCategory = "Высокий";
-            else if (radioButtonMedium.Checked) selectedCategory = "Средний";
-            else if (radioButtonShort.Checked) selectedCategory = "Низкий";
-            if (selectedCategory == null  || !_gameSession.CanSend(selectedCategory))
-            {
-                MessageBox.Show("Не выбрана нужная группировка");
-                return;
-            }
-            try
-            {
-                int id = (int)listViewMinions.SelectedItems[0].Tag;
-                _logic.RemoveMinion(id);
-                _gameSession.CompleteSend();
-                buttonSend.Visible = false;
-                RefreshMinionsList(_logic.GetALlMinions());
-            }
-            catch (ArgumentException ex)
-            {
-                MessageBox.Show(ex.Message);
-            }
-        }
-        private void MainForm_FormClosed(object sender, FormClosedEventArgs e)
-        {
-            if (_gameSession != null)
-            {
-                _gameSession.TaskChanged -= UpdateUITask;
-            }
+            IUpdateView view = new UpdateMinion(imageRender);
+            return view;
         }
     }
 }
