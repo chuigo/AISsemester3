@@ -122,12 +122,6 @@ namespace ConsoleApp1
             int choice = ConsoleInput.IntCheck(1, 3);
             GroupingSelected?.Invoke(new GroupingEventArgs(choice));
         }
-        public void RequestMinionToSend()
-        {
-            Console.Write("Введите ID миньона для отправки: ");
-            int id = ConsoleInput.IntCheck();
-            MinionSendClicked?.Invoke(new MinionEventArgs(id));
-        }
         /// <summary>
         /// Считывает клавиши для поиска по имени
         /// </summary>

@@ -129,7 +129,6 @@ namespace Presenter
             var id = _view.RequestMinionId();
             if (id is null)
             {
-                _view.ShowMinions(minions);
                 id = _view.RequestMinionId();
             }
             if (id is null)

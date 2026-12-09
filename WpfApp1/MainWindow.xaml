@@ -1,0 +1,36 @@
+﻿<Window x:Class="WpfApp1.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp1"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="939" Width="903" ResizeMode="NoResize">
+    <Grid>
+        <TextBlock Text="{Binding GruText}" FontSize="16" Margin="278,10,10,746"/>
+        <Image HorizontalAlignment="Left" Height="480" Margin="32,37,0,0" VerticalAlignment="Top" Width="223" Source="/pngwing.com (1).png"/>
+        <ListView ItemsSource="{Binding Minions}" Margin="10,524,217,10" FontSize="16">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="ID" DisplayMemberBinding="{Binding ID}" />
+                    <GridViewColumn Header="Имя" DisplayMemberBinding="{Binding Name}" />
+                    <GridViewColumn Header="Рост" DisplayMemberBinding="{Binding Height}" />
+                </GridView>
+            </ListView.View>
+        </ListView>
+        <Button Content="Отправить"  Command="{Binding SendMinionCommand}" HorizontalAlignment="Left" Margin="700,177,0,0" VerticalAlignment="Top" Width="193" Height="66" FontSize="20"/>
+        <Button Content="Добавить"  Command="{Binding AddMinionCommand}" HorizontalAlignment="Left" Margin="700,261,0,0" VerticalAlignment="Top" Width="193" Height="66" FontSize="20"/>
+        <Button Content="Удалить"  Command="{Binding DeleteMinionCommand}" HorizontalAlignment="Left" Margin="700,352,0,0" VerticalAlignment="Top" Width="193" Height="66" FontSize="20"/>
+        <Button Content="Изменить"  Command="{Binding UpdateMinionCommand}" HorizontalAlignment="Left" Margin="700,442,0,0" VerticalAlignment="Top" Width="193" Height="66" FontSize="20"/>
+        <StackPanel Margin="700,604,10,125">
+            <Label Content="Сгруппировать по росту:" FontSize="16"/>
+            <RadioButton Content="Низкий" GroupName="Grouping" IsChecked="{Binding IsShortChecked}" FontSize="20" />
+            <RadioButton Content="Средний" GroupName="Grouping" IsChecked="{Binding IsMediumChecked}" FontSize="20" />
+            <RadioButton Content="Высокий" GroupName="Grouping" IsChecked="{Binding IsHighChecked}" FontSize="20" />
+            <RadioButton Content="Сброс" GroupName="Grouping" IsChecked="{Binding IsResetChecked}" FontSize="20" />
+        </StackPanel>
+        <TextBox HorizontalAlignment="Left" Margin="700,886,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="193" Height="27" FontSize="16"/>
+        <Label Content="Поиск по имени:" HorizontalAlignment="Left" Margin="700,855,0,0" VerticalAlignment="Top" Width="193" FontSize="16"/>
+
+    </Grid>
+</Window>

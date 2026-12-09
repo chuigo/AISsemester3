@@ -15,8 +15,6 @@ namespace AppRunner
         static void Main(string[] args)
         {
             IKernel kernel = new StandardKernel(new DapperConfigModule());
-            var logic = kernel.Get<ILogic>();
-            var gameSession = kernel.Get<IGameSession>();
             var model = kernel.Get<IModel>();
 
             Console.WriteLine("1. Консоль\n2. Винформы");

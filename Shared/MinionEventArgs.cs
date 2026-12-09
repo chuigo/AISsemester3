@@ -23,7 +23,7 @@ namespace Shared
             HasTwoEyes = hasTwoEyes;
         }
         /// <summary>
-        /// Конструктор для удаления
+        /// Конструктор для удаления, отправки на задание
         /// </summary>
         /// <param name="id">id</param>
         public MinionEventArgs(int id)
@@ -55,6 +55,5 @@ namespace Shared
             Height = heigth;
             HasTwoEyes = hasTwoEyes;
         }
-
     }
 }

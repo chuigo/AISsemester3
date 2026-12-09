@@ -11,31 +11,31 @@ namespace Shared
         /// </summary>
         public event Action StartGameClicked;
         /// <summary>
-        /// Событие, что нажата кнопка получения миньонов
+        /// Сообщает, что нажата кнопка получения миньонов
         /// </summary>
         public event Action GetMinions;
         /// <summary>
-        /// Событие, что нажата кнопка добавления миньона
+        /// Сообщает, что нажата кнопка добавления миньона
         /// </summary>
         public event Action AddMinionRequested;
         /// <summary>
-        /// Событие, что нажата кнопка удаления миньона 
+        /// Сообщает, что нажата кнопка удаления миньона 
         /// </summary>
         public event Action DeleteMinionClicked;
         /// <summary>
-        /// Событие, что нажата кнопка обновления миньона
+        /// Сообщает, что нажата кнопка обновления миньона
         /// </summary>
         public event Action UpdateMinionClicked;
         /// <summary>
-        /// Событие, что выбрана категория группировки миньонов
+        /// Сообщает, что выбрана категория группировки миньонов
         /// </summary>
         public event Action<GroupingEventArgs> GroupingSelected;
         /// <summary>
-        /// Событие, что нажата кнопка отправки миньона
+        /// Сообщает, что нажата кнопка отправки миньона
         /// </summary>
         public event Action<MinionEventArgs> MinionSendClicked;
         /// <summary>
-        /// Событие, что изменен текст поиска миньонов
+        /// Сообщает, что изменен текст поиска миньонов
         /// </summary>
         public event Action<string> SearchTextChanged;
 
@@ -57,11 +57,6 @@ namespace Shared
         /// <param name="gruText">Текст Грю</param>
         /// <param name="minions">Список миньонов</param>
         public void RefreshView(string gruText, List<MinionDTO> minions);
-
-        /// <summary>
-        /// запрашивает id миньона для отправки 
-        /// </summary>
-        public void RequestMinionToSend();
 
         /// <summary>
         /// Выводит результат поиска по имени

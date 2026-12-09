@@ -32,7 +32,6 @@
             ButtonDelete = new Button();
             ButtonUpdate = new Button();
             GruText = new Label();
-            pictureBoxBody = new PictureBox();
             labelGroup = new Label();
             panel1 = new Panel();
             radioButtonReset = new RadioButton();
@@ -46,7 +45,6 @@
             pictureBox1 = new PictureBox();
             buttonStart = new Button();
             buttonSend = new Button();
-            ((System.ComponentModel.ISupportInitialize)pictureBoxBody).BeginInit();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
@@ -102,16 +100,6 @@
             GruText.TabIndex = 3;
             GruText.Text = "Миньоны";
             GruText.UseWaitCursor = true;
-            // 
-            // pictureBoxBody
-            // 
-            pictureBoxBody.BackgroundImageLayout = ImageLayout.Center;
-            pictureBoxBody.Location = new Point(313, 187);
-            pictureBoxBody.Margin = new Padding(4, 3, 4, 3);
-            pictureBoxBody.Name = "pictureBoxBody";
-            pictureBoxBody.Size = new Size(205, 288);
-            pictureBoxBody.TabIndex = 4;
-            pictureBoxBody.TabStop = false;
             // 
             // labelGroup
             // 
@@ -273,7 +261,6 @@
             Controls.Add(labelName);
             Controls.Add(panel1);
             Controls.Add(labelGroup);
-            Controls.Add(pictureBoxBody);
             Controls.Add(GruText);
             Controls.Add(ButtonUpdate);
             Controls.Add(ButtonDelete);
@@ -281,7 +268,6 @@
             Margin = new Padding(4, 3, 4, 3);
             Name = "MainForm";
             Text = "Form1";
-            ((System.ComponentModel.ISupportInitialize)pictureBoxBody).EndInit();
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
@@ -296,7 +282,6 @@
         private System.Windows.Forms.Button ButtonDelete;
         private System.Windows.Forms.Button ButtonUpdate;
         private System.Windows.Forms.Label GruText;
-        private System.Windows.Forms.PictureBox pictureBoxBody;
         private System.Windows.Forms.Label labelGroup;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.RadioButton radioButtonShort;

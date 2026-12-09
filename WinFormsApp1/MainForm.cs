@@ -146,13 +146,6 @@ namespace WinFormsApp
         {
             ShowMinions(minions);
         }
-        public void RequestMinionToSend()
-        {
-            buttonSend.Visible = true;
-            int id = (int)listViewMinions.SelectedItems[0].Tag;
-            MinionSendClicked?.Invoke(new MinionEventArgs(id));
-            buttonSend.Visible = false;
-        }
         public int? RequestMinionId()
         {
             if (listViewMinions.SelectedItems.Count == 0)
