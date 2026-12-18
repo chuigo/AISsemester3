@@ -7,7 +7,7 @@ using System.Text;
 
 namespace ViewModel
 {
-    public class ViewModelBase : INotifyPropertyChanged
+    public class ViewModel : INotifyPropertyChanged
     {
         /// <summary>
         /// событие для обновления wpf биндингов
@@ -18,9 +18,22 @@ namespace ViewModel
         /// вызывает событие изменения свойства 
         /// </summary>
         /// <param name="propertyName">имя свойства</param>
-        protected void OnPropertyChanged([CallerMemberName]string? propertyName = null)
+        protected void OnPropertyChanged(string? propertyName)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+
+        /// <summary>
+        /// событие для запроса закрытия
+        /// </summary>
+        public event Action? CloseRequested;
+
+        /// <summary>
+        /// вызывает событие для закрытия
+        /// </summary>
+        protected void RequestClose()
+        {
+            CloseRequested?.Invoke();
         }
     }
 }

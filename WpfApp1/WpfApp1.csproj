@@ -9,11 +9,24 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="pngwing%281%29.png" />
     <None Remove="pngwing.com %281%29.png" />
+    <None Remove="vecteezy_hand-drawn-speech-bubble-clip-art_22221479.png" />
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="Extended.Wpf.Toolkit" Version="5.1.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Shared\Shared.csproj" />
+    <ProjectReference Include="..\ViewModel\ViewModel.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="pngwing(1).png" />
     <Resource Include="pngwing.com (1).png" />
+    <Resource Include="vecteezy_hand-drawn-speech-bubble-clip-art_22221479.png" />
   </ItemGroup>
 
 </Project>
