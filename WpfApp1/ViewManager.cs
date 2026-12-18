@@ -57,7 +57,7 @@ namespace WpfApp1
             }
             window.DataContext = viewModel;
             viewModel.CloseRequested += () => window.Close();
-            V_VM_Comparator.Remove(viewModel);
+            viewModel.CloseRequested += () =>V_VM_Comparator.Remove(viewModel);
             window.ShowDialog();
         }
     }
