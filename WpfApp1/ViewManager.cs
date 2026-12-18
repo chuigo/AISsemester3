@@ -10,9 +10,9 @@ namespace WpfApp1
     {
         private readonly VMManager vMManager;
         private readonly Dictionary<ViewModel.ViewModel, BaseView> V_VM_Comparator = new();
-        public ViewManager(VMManager vmManager)
+        public ViewManager()
         {
-            vMManager = vmManager;
+            vMManager = new VMManager();
             vMManager.ViewModelReady += OnViewModelReady;
         }
         /// <summary>

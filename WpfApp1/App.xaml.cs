@@ -12,8 +12,7 @@ namespace WpfApp1
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
-            var vmManager = new VMManager();
-            var viewManager = new ViewManager(vmManager);
+            var viewManager = new ViewManager();
             viewManager.Start();
         }
     }
